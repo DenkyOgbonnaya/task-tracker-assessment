@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# Task Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A production-quality mobile task management application built with React Native and Expo.
 
-## Get started
+## Overview
 
-1. Install dependencies
+Task Tracker is an application designed to help users manage their daily tasks efficiently. It features a clean, modern UI with support for persistent storage, task filtering, and dynamic light/dark theming.
+
+### Key Features
+
+- **Task Management**: Create, view, and toggle completion of tasks.
+- **Filtering**: View All, Active, or Completed tasks easily.
+- **Persistence**: Tasks are saved locally using AsyncStorage.
+- **Theming**: Full support for Light and Dark modes.
+- **Design System**: Built with a scalable token-based design system.
+
+## Setup Instructions
+
+### Prerequisites
+
+- Node.js (v18+)
+- npm or yarn
+- Expo Go app on your mobile device (for testing)
+
+### Installation
+
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Start the development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Scan the QR code with Expo Go (Android) or the Camera app (iOS).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Architecture Explanation
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+The project follows a modular and scalable architecture:
 
-## Get a fresh project
+- **`src/theme/`**: The heart of the application's look and feel. It uses a token-based system (`colors`, `spacing`, `typography`, etc.) and a `ThemeProvider` to provide theme values to components via the `useTheme` hook.
+- **`src/hooks/useTasks.ts`**: Encapsulates all business logic related to tasks, including state management, filtering, and calling the storage service.
+- **`src/services/storageService.ts`**: Handles safe and persistent storage operations with error handling and JSON serialization.
+- **`src/components/`**: Atomic and molecular UI components (e.g., `TaskItem`, `TaskInput`) that are purely presentational and theme-aware.
+- **`app/index`**: High-level page components that assemble hooks and UI components.
 
-When you're ready, run:
+## Design Decisions
 
-```bash
-npm run reset-project
-```
+- **StyleSheet API**: Used over external libraries to minimize bundle size and ensure maximum performance and compatibility with React Native's core.
+- **Token-Based Styling**: No hardcoded values are used in components. Every spacing, color, and font size comes from the theme tokens, allowing for easy updates and runtime theme switching.
+- **Performance**: `FlatList` is used for the task list to ensure smooth scrolling even with a large number of tasks. `React.memo` is applied to `TaskItem` to prevent unnecessary re-renders.
+- **Persistence**: `AsyncStorage` was chosen for its simplicity and reliability for local-only data needs.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## TypeScript Standards
 
-## Learn more
+- **Strict Mode**: The project is built with strict TypeScript configurations.
+- **Interfaces**: All core data structures (like `Task`) and component props are strictly typed.
+- **Hooks**: Custom hooks like `useTasks` and `useTheme` are fully typed, providing excellent developer experience and safety.
 
-To learn more about developing your project with Expo, look at the following resources:
+## What you would improve if you had more time
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Unit and integrated testing**: If i had additional time I will integrate unit and integration testing for a robust code quality.
