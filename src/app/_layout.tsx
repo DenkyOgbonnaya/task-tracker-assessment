@@ -1,7 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 
-import HomeScreen from ".";
+import { Stack } from "expo-router";
 import Providers from "../providers";
 
 export const unstable_settings = {
@@ -11,7 +11,12 @@ export const unstable_settings = {
 export default function RootLayout() {
   return (
     <Providers>
-      <HomeScreen />
+      <Stack>
+        <Stack.Screen
+          name="index"
+          options={{ title: "Tasks", headerShown: false }}
+        />
+      </Stack>
       <StatusBar style="auto" />
     </Providers>
   );
